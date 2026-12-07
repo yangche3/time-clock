@@ -1,5 +1,7 @@
 # Time Clock
 
+<img src="Resources/AppIcon.png" width="128" alt="Time Clock icon">
+
 A small macOS menu bar app for tracking how much time you spend on different tasks.
 
 Click the clock icon in the menu bar, press ▶ on a task (or type a new one and press Return), and a stopwatch starts. While it runs, the elapsed time shows next to the icon.
@@ -44,6 +46,7 @@ You can also open `Package.swift` in Xcode.
 | `Sources/TimeClock/Models.swift` | Data types and duration formatting |
 | `Resources/Info.plist` | App bundle settings (`LSUIElement` hides the Dock icon) |
 | `scripts/build-app.sh` | Builds the `.app` bundle |
+| `scripts/make-icon.swift` | Draws the app icon; run `swift scripts/make-icon.swift` to regenerate `Resources/AppIcon.icns` |
 
 ## Note on `@State`
 
