@@ -27,15 +27,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
-/// The icon in the menu bar. Shows the stopwatch next to it while a timer runs.
+/// The icon in the menu bar. While a timer runs, shows the running task's total
+/// for the period selected in the panel, so it continues from earlier time.
 struct MenuBarLabel: View {
     let store: TimeStore
+    @AppStorage("statsPeriod") private var period: StatsPeriod = .today
 
     var body: some View {
-        if store.runningSession != nil {
+        if let task = store.runningTask {
             HStack(spacing: 4) {
                 Image(systemName: "timer")
-                Text(DurationFormat.clock(store.runningElapsed))
+                Text(DurationFormat.clock(store.total(for: task, in: period)))
                     .monospacedDigit()
             }
         } else {

@@ -23,6 +23,20 @@ struct TimeStoreTests {
         #expect(store.sessions[1].duration(now: t0) == 300)
     }
 
+    @Test func totalIncludesEarlierSessionsAndTheRunningOne() throws {
+        let store = TimeStore(fileURL: fileURL)
+        let a = try #require(store.addTask(named: "Email"))
+        let t0 = Date()
+
+        store.start(a, at: t0.addingTimeInterval(-1200))
+        store.stop(at: t0.addingTimeInterval(-600))   // 10 min earlier
+        store.start(a, at: t0.addingTimeInterval(-60)) // running for 1 min
+        store.now = t0
+
+        #expect(store.runningElapsed == 60)
+        #expect(store.total(for: a, in: .all) == 660)
+    }
+
     @Test func dataSurvivesRelaunchIncludingRunningTimer() throws {
         let store = TimeStore(fileURL: fileURL)
         let a = try #require(store.addTask(named: "Writing"))

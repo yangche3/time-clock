@@ -62,8 +62,13 @@ struct MenuView: View {
                     Text(task.name)
                         .font(.headline)
                         .lineLimit(1)
-                    Text(DurationFormat.clock(store.runningElapsed))
+                    // The task's total for the selected period, so it carries on from earlier time.
+                    Text(DurationFormat.clock(store.total(for: task, in: period)))
                         .font(.system(size: 30, weight: .medium, design: .rounded))
+                        .monospacedDigit()
+                    Text("\(period.rawValue) · this session \(DurationFormat.clock(store.runningElapsed))")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                         .monospacedDigit()
                 }
                 Spacer()
